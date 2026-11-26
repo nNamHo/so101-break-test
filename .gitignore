@@ -1,0 +1,4 @@
+# Made by physics_check/export_tags.sh
+physics_check/so101-alloy-eval/
+physics_check/alloy-run*/
+__pycache__/

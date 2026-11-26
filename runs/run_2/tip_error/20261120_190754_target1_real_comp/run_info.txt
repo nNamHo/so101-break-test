@@ -1,0 +1,13 @@
+date:        2026-11-20T19:07:55+11:00
+target:      1
+trials:      1
+hardware:    real
+gravity compensation: true
+calibration: ~/so101_ws/my_follower_joints.yaml (copied here as calibration.yaml)
+servo P/I/D per joint:
+  shoulder_pan   P= 16  I=0  D=32
+  shoulder_lift  P= 16  I=0  D=32
+  elbow_flex     P= 24  I=0  D=32
+  wrist_flex     P= 32  I=0  D=32
+  wrist_roll     P= 16  I=0  D=32
+  gripper        P= 16  I=0  D=32

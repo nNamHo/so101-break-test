@@ -1,0 +1,18 @@
+[verify_pose] chain base_link -> gripper_frame_link: 5 revolute joints: ['shoulder_pan', 'shoulder_lift', 'elbow_flex', 'wrist_flex', 'wrist_roll']
+
+=== verification vs target [0] 'easy_mid_workspace' ===
+measured joint angles (rad): ['-0.0199', '-0.5415', '+0.5031', '-0.4249', '+0.0031']
+  mean of 12 samples over 1.0s; max spread 0.0000 rad
+FK of ACTUAL joint state:
+  position       (m)  :  x=+0.3157  y=+0.0055  z=+0.3020
+  orient rpy   (deg)  :  roll=+5.22  pitch=+63.34  yaw=+6.98
+  orient quat (xyzw)  :  (+0.0067, +0.5258, +0.0279, +0.8501)
+COMMANDED target:
+  position       (m)  :  x=+0.3078  y=+0.0000  z=+0.3223
+  orient rpy   (deg)  :  roll=+4.54  pitch=+58.38  yaw=+5.33
+  orient quat (xyzw)  :  (+0.0119, +0.4884, +0.0213, +0.8723)
+
+position error    :   22.52 mm   (tol 10 mm)
+orientation error :    5.08 deg  (tol 5 deg)
+
+RESULT: FAIL  (position OUT, orientation OUT)
