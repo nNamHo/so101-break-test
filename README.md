@@ -48,7 +48,3 @@ The recordings, tip-error logs, answer keys, my predictions (written before run 
 ```
 
 Next faults I'd like to record: a dragging cable, a loose part, worn gears.
-
----
-
-Claude assisted with code, analysis and writing. The hardware, experiments and design decisions are mine.
