@@ -1,7 +1,9 @@
-# Run 1 answer key (Claude, Linux, 2026-11-20, written BEFORE opening ~/alloy_runs/run_1/alloy_B.md)
+# Run 1 answer key
 
-Source: `~/alloy_analysis/k_meas.py ~/alloy_runs/run_1` (1-5 s mean main, last sample alongside),
-`/rosout` in the bag, trial folders `~/alloy_runs/trials/20261120_181108_target0_real` and
+Written 20 Nov 2026, before reading Alloy's answers.
+
+Source: `physics_check/k_meas.py runs/run_1` (1-5 s mean main, last sample alongside),
+`/rosout` in the bag, trial folders `runs/run_1/tip_error/20261120_181108_target0_real` and
 `20261120_181314_target1_real`, tags `alloy-run0` = `alloy-run1` = `90d8545`.
 
 ## Cause

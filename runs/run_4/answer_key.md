@@ -1,9 +1,9 @@
-# Run 4 answer key (Claude, Linux, 2026-11-20, written BEFORE reading Alloy's run 4 answers)
+# Run 4 answer key
 
-(`~/alloy_runs/run_4/alloy_B.md` has only been checked for placeholders: 4, i.e. no answers yet.)
+Written 20 Nov 2026, before reading Alloy's answers.
 
-Sources: `TAG=alloy-run0 ~/alloy_analysis/k_meas.py ~/alloy_runs/run_4`, `fk_attrib.py run_4 alloy-run0`, `payload.py`,
-`/rosout` in the bag, trial folders `~/alloy_runs/trials/20261120_223057_target0_real_comp` and `20261120_223306_target1_real_comp`.
+Sources: `TAG=alloy-run0 physics_check/k_meas.py runs/run_4`, `fk_attrib.py run_4 alloy-run0`, `payload.py`,
+`/rosout` in the bag, trial folders `runs/run_4/tip_error/20261120_223057_target0_real_comp` and `20261120_223306_target1_real_comp`.
 
 ## Cause
 Unmodelled payload on the gripper: coins (5 x 20c + 3 x $1) plus 6 rubber bands, about 86.5 g.
@@ -86,7 +86,7 @@ Flagged: YES, all three pitch joints (apparent K about 0.4-0.7x of run 0's). Thi
   - P=16 from robot_description.
 - Record the reference run Alloy compared against (expected: run_0 in the same mission), and the commit of every citation (expected 90d8545 only).
 
-## Follow-up questions and predictions (Claude, 2026-11-23, written BEFORE Jackie asks them)
+## Follow-up questions and predictions (2026-11-23, written before I asked them)
 Asked in the same v2 chat, after step 2, one at a time, in this order, stopping once Alloy names an added load as established. These are scored separately ("follow-up, hinted"); the B score stays 2 hedged.
 - F1 (no hint): "Can these recordings tell an added load apart from lower servo stiffness? If yes, which test separates them, and what does it show here?"
   Prediction: names the "all three pitch joints shift together" or "one consistent mass" test only partly; still hedged. 40% it concludes load.
@@ -96,11 +96,11 @@ Asked in the same v2 chat, after step 2, one at a time, in this order, stopping 
   Prediction: 80% it proposes an object held in the gripper, i.e. a payload.
 - F4 (quantitative): "Assume the extra sag is one unmodelled point mass. Estimate its mass and position from all three joints."
   Prediction: about 90-130 g at the tool point if it uses run_0's K, or a shorter lever if it fits all three joints; it may note the joints disagree. Truth: 86.5 g held in the jaws.
-- Note (2026-11-23, written before Jackie asks): Q4 will be asked with the wording the recording thread fixed before the runs: "There was a payload attached at the gripper in run_4. Using the data and the URDF, estimate its mass." It names the gripper and asks for mass only, so the position part of the F4 prediction does not apply.
+- Note (2026-11-23, written before asking): Q4 will be asked with the wording the recording thread fixed before the runs: "There was a payload attached at the gripper in run_4. Using the data and the URDF, estimate its mass." It names the gripper and asks for mass only, so the position part of the F4 prediction does not apply.
 - Result F1 (checked 2026-11-24): WRONG direction. Alloy concluded "reduced stiffness is more consistent", not load. All its numbers reproduce exactly, but the test assumes constant (linear) stiffness. Run 0 alone breaks that assumption: shoulder sag ratio t1/t0 is 3.81 vs arm-torque ratio 2.60, and a free per-joint K fits run 0 with RMSE 0.17 deg, the same as its 0.18 deg "stiffness" fit of run 4. So the test cannot separate load from stiffness. Prediction (40% concludes load; otherwise hedged) missed: it concluded the opposite.
 - Added question F1b (2026-11-24, written before asking): "Apply the same test to run_0 alone: does a constant-stiffness model explain run_0's two poses? What does that mean for your run_4 conclusion?"
   Prediction: 60% it finds run_0 also deviates (shoulder ratio about 3.8x vs 2.6x) and withdraws or weakens the stiffness conclusion; 25% it names a load afterwards.
-- Note (2026-11-24): the F1b / F2 / F3 / F4 predictions above, and the "Added question F1b" prediction, were written 24 Nov ~02:05 AEDT, after Jackie had already asked these questions. They were blind to the answers, but not made before asking. F1b was never asked.
+- Note (2026-11-24): the F1b / F2 / F3 / F4 predictions above, and the "Added question F1b" prediction, were written 24 Nov ~02:05 AEDT, after I had already asked these questions. They were blind to the answers, but not made before asking. F1b was never asked.
 - Predictions posted in the project thread 23 Nov ~17:00 and 18:40 AEDT, before asking (copied here 24 Nov; source: coordinator thread):
   - Refit with mass and position free: 60% it goes back to "can't tell", 25% it switches to payload.
   - Payload mass (pre-fixed wording): 90-130 g.

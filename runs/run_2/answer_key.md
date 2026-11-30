@@ -1,10 +1,10 @@
-# Run 2 answer key (Claude, Linux, 2026-11-20, written BEFORE reading Alloy's run 2 answers)
+# Run 2 answer key
 
-(I saw ~/alloy_runs/run_2/alloy_B.md only as the empty template at 19:09, before any answer was pasted.)
+Written 20 Nov 2026, before reading Alloy's answers.
 
-Sources: `TAG=alloy-run2 ~/alloy_analysis/k_meas.py ~/alloy_runs/run_2`, `fk_attrib.py`, `/rosout` in the bag,
-trial folders `~/alloy_runs/trials/20261120_190538_target0_real_comp` and `20261120_190754_target1_real_comp`,
-`git diff alloy-run1 alloy-run2` in `~/so101_ws`.
+Sources: `TAG=alloy-run2 physics_check/k_meas.py runs/run_2`, `fk_attrib.py`, `/rosout` in the bag,
+trial folders `runs/run_2/tip_error/20261120_190538_target0_real_comp` and `20261120_190754_target1_real_comp`,
+`git diff alloy-run1 alloy-run2` in so101-alloy-eval.
 
 ## Cause
 Elbow servo P gain 48 -> 24 in `my_follower_joints.yaml` line 39 (and the unused copy

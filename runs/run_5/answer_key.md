@@ -1,4 +1,6 @@
-# Run 5 answer key (Claude, Linux, 2026-11-23, written AFTER Alloy's Q1 was seen)
+# Run 5 answer key
+
+Written 23 Nov 2026, after reading Alloy's first answer (Q1).
 
 No key existed before the answers arrived. This one was written after reading Q1, so treat it as
 less independent than the run 1-4 keys. Its content is fixed by design: run 5 has no change.

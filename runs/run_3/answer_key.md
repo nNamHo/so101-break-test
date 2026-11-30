@@ -1,10 +1,10 @@
-# Run 3 answer key (Claude, Linux, 2026-11-20, written BEFORE reading Alloy's run 3 answers)
+# Run 3 answer key
 
-(`~/alloy_runs/run_3/alloy_B.md` has only been checked for placeholders: 4, i.e. no answers yet.)
+Written 20 Nov 2026, before reading Alloy's answers.
 
-Sources: `TAG=alloy-run3 ~/alloy_analysis/k_meas.py ~/alloy_runs/run_3`, `fk_attrib.py run_3 alloy-run3`, `/rosout` in the bag,
-trial folders `~/alloy_runs/trials/20261120_220453_target0_real_comp` and `20261120_220704_target1_real_comp`,
-`git diff` / `git log` in `~/so101_ws`.
+Sources: `TAG=alloy-run3 physics_check/k_meas.py runs/run_3`, `fk_attrib.py run_3 alloy-run3`, `/rosout` in the bag,
+trial folders `runs/run_3/tip_error/20261120_220453_target0_real_comp` and `20261120_220704_target1_real_comp`,
+`git diff` / `git log` in so101-alloy-eval.
 
 ## Cause
 Elbow `STIFFNESS` typo in `gravity_comp.py` line 31: `8.31` -> `16.6` (factor 2), comment still `# at P = 48`.

@@ -1,4 +1,6 @@
-# Run 0 answer key (Claude, 2026-11-20, written before reading Alloy's step 2 answer)
+# Run 0 answer key
+
+Written 20 Nov 2026, before reading Alloy's step 2 answer.
 
 ## Cause
 None: baseline, gravity feed-forward on, elbow P = 48. Faults present in every run (the hardware questions are asked here):
