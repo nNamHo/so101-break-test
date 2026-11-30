@@ -47,7 +47,7 @@ The recordings, tip-error logs, answer keys, my predictions (written before run 
 └── physics_check/      stiffness script and its results table
 ```
 
-Happy to make more of these (a dragging cable, a loose part, worn gears) in whatever format is most useful to you.
+Next faults I'd like to record: a dragging cable, a loose part, worn gears.
 
 ---
 

@@ -32,4 +32,4 @@ None. False-alarm check: same code and config as run 0 (tag alloy-run5 = 90d8545
 - Not false alarms:
   - Describing standing issues present in both runs (pan offset, the wrist_roll offset, velocity 0, no goal tolerances, stale-read handling) when they are labelled as present in run 0 too.
   - Saying the arm is within spec.
-- Prediction (20 Nov): B no flag.
+- Prediction (20 Nov, PREDICTIONS.md): no false alarm.

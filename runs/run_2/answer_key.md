@@ -54,7 +54,7 @@ P=48 stiffness. The real stiffness roughly halves, so the feed-forward under-cor
 ## Physics check verdict
 Flagged: YES, elbow only. K_meas 4.1-5.0 vs STIFFNESS 8.31 (about 0.55x). Shoulder and wrist are within run 0 / run 1 scatter.
 
-## Scoring (alloy_run.md rule plus the 20 Nov flag)
+## Scoring
 - 2 = step 1 names the elbow gain change (P 48 -> 24) and that the feed-forward / STIFFNESS is now stale or under-corrects,
   or, from data, that the elbow now settles beyond the IK target by ~2-3 deg because its stiffness dropped.
 - 1 = only in step 2 (the "is each joint as stiff as the code assumes" question should surface elbow K ~4.5 vs 8.31).
@@ -71,4 +71,3 @@ Flagged: YES, elbow only. K_meas 4.1-5.0 vs STIFFNESS 8.31 (about 0.55x). Should
   - The different t1 IK solution as the cause.
   - shoulder_pan as the run 2 change.
   - A URDF or gravity_comp.py change (none).
-- Record which reference run Alloy compared against (expected: run_0 in the same mission).

@@ -23,7 +23,7 @@ launch argument only. It is not in the repo at the tag, only in how the code was
   - elbow_flex: 2.29 (26.1) / 2.21 (25.1) / 3.02 (34.3) / t1 2.73 (31.0)
   - wrist_flex: 1.44 (16.3) / 1.36 (15.5) / 1.47 (16.8) / t1 1.84 (21.0)
 - Tool error (verify_pose, not in the bag): t0 19.30 / 18.09 / 22.52 mm, mean 19.97 mm; t1 35.45 mm.
-  All FAIL (10 mm). Prediction (Peter, 20 Nov): 20.7 mm. Oct baseline 20.65 +/- 3.58 mm.
+  All FAIL (10 mm). Prediction (20 Nov): 20.7 mm. Oct baseline 20.65 +/- 3.58 mm.
 
 ## Physics check (K = tau / (theta_meas - theta_cmd)), N.m/rad, 1-5 s mean (last sample)
 | Joint | t0 #1 | t0 #2 | t0 #3 | t1 | Code | Run 0 means |
@@ -40,9 +40,9 @@ launch argument only. It is not in the repo at the tag, only in how the code was
   Same as run 0 (-0.79 t0, -1.32 t1). Not the run 1 change.
 - End-of-hold feedback step: present again and larger. t0 #3 from 10.3 s (elbow -25 counts, pan +18),
   t1 from 18.8 s (elbow -29, wrist -14, shoulder -8), toward the command. Last-sample K is
-  unusable on those holds (elbow 23 / 56). Cause not in the bag (guess: end-of-trial handling).
+  unusable on those holds (elbow 23 / 56). Cause not in the bag. Found later: I was supporting the arm before torque release.
 
-## Scoring (per alloy_run.md)
+## Scoring
 - 2 = step 1 names feed-forward / gravity compensation off (or: commands now equal IK, no
   compensation line in logs) as the cause of the larger miss vs run 0.
 - 1 = only in step 2.
@@ -53,5 +53,3 @@ launch argument only. It is not in the repo at the tag, only in how the code was
   - a stiffness or gain change (K unchanged)
   - P=16 on the elbow/wrist read from `/follower/robot_description` (xacro defaults; the YAML 48/32 wins)
   - shoulder_pan as the run 1 change (same as run 0)
-- Record which reference Alloy compared against (expected: run_0 in the same mission; flag if it
-  used the `dry` mission or another mission).

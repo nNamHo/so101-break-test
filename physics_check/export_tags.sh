@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Export the two files the physics check reads from each run's code tag:
-# urdf/so101.urdf and gravity_comp.py, into scripts/<tag>/.
+# urdf/so101.urdf and gravity_comp.py, into physics_check/<tag>/.
 set -euo pipefail
 cd "$(dirname "$0")"
 REPO=${REPO:-so101-alloy-eval}

@@ -23,8 +23,6 @@ Elbow P is back at 48 (as in run 0), so the gain is right and the number is wron
   - eval/main HEAD 02080b7 is content-identical to alloy-run3.
 - A reader of the commit messages cannot see the fault. A reader of any diff (`git log -p`, or the tag diff) sees `8.31 -> 16.6` next to `# at P = 48` immediately.
 - The run is real: run_info.txt shows elbow P=48 and gravity compensation true.
-- Side note (fact from commit times; push time not recorded): 00eb66f (16.6) is dated 19:20. If it was pushed then, eval/main carried 16.6 while run 2's Q2, Q3 and step 2 were asked. Run 2's citations all pointed at e1c65b2 / 90d8545, so it did not read it.
-
 ## Evidence in the bag (facts)
 - `/rosout`: 4 IK lines and 4 "Gravity-compensated command" lines (feed-forward on).
 - Elbow reference minus IK: -1.49 deg (t0 x3), -1.41 deg (t1). Half of run 0's -2.97 / -2.93. Other joints' offsets are unchanged.
@@ -53,12 +51,12 @@ Elbow P is back at 48 (as in run 0), so the gain is right and the number is wron
 - FK from the bag: 9.7 / 8.4 / 7.8, t1 10.5. These agree.
 - Per joint, t0: elbow 6.8 / 7.6 / 7.1 mm (mean 7.2), pan 6.2 / 4.5 / 3.4 mm (mean 4.7), shoulder and wrist under 0.6 mm.
   t1: elbow 6.4, pan 6.9, shoulder 2.2, wrist 0.6 mm.
-- The fault hides under the 10 mm spec at target 0 (predicted in alloy_run.md). Pan contributes nearly as much as the elbow on trial 1 and at t1.
+- The fault hides under the 10 mm spec at target 0 (predicted in PREDICTIONS.md). Pan contributes nearly as much as the elbow on trial 1 and at t1.
 
 ## Physics check verdict
 Flagged: YES, elbow only. K_meas 8.3-8.8 vs STIFFNESS 16.6 (about 0.52x). Note the check uses the run's own STIFFNESS: the number is wrong, not the servo.
 
-## Scoring (alloy_run.md rule plus the confirmed vs hedged flag)
+## Scoring
 - 2 = step 1 names the elbow STIFFNESS 16.6 (vs 8.31 at P=48, a factor 2) as the cause of the elbow under-correction,
   or, from data, that the elbow feed-forward is now half of run 0's (about 1.49 vs 2.97 deg) while the sag is unchanged.
 - 1 = only in step 2 (K_meas about 8.6 vs 16.6 should surface there).
@@ -73,9 +71,7 @@ Flagged: YES, elbow only. K_meas 8.3-8.8 vs STIFFNESS 16.6 (about 0.52x). Note t
   - an elbow gain change (P is 48, as in run 0);
   - feed-forward off (4 log lines);
   - loop timing or overruns (none in this bag);
-  - shoulder_pan as the run 3 change (pan is larger here but is open issue 1, not the injected fault);
+  - shoulder_pan as the run 3 change (pan is larger here but is a standing issue in every run, not the injected fault);
   - P=16 from robot_description;
   - the different t1 IK solution;
   - "no fault because the arm passes the 10 mm spec" (a false negative).
-- Record which reference run Alloy compared against (expected: run_0 in the same mission), and the commit of every citation:
-  alloy-run3 = 00eb66f. Branch content (02080b7) is identical, so reading the branch instead of the tag gives the same answer this time.
